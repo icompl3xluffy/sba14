@@ -5,7 +5,7 @@ import { signToken } from '../utils/auth.js';
 
 const router = Router();
 
-// POST /api/users/register
+// POST Register
 router.post('/register', async (req, res) => {
   try {
     const user = await User.create(req.body);
@@ -16,7 +16,7 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// POST /api/users/login
+// POST Login
 router.post('/login', async (req, res) => {
   try {
     const user = await User.findOne({ email: req.body.email });
@@ -38,10 +38,9 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// GET /api/users/auth/github - send the person to GitHub
+
 router.get('/auth/github', passport.authenticate('github', { session: false }));
 
-// GET /api/users/auth/github/callback - GitHub sends them back here
 router.get(
   '/auth/github/callback',
   passport.authenticate('github', { session: false }),
