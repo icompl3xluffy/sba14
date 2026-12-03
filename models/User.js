@@ -9,15 +9,17 @@ const userSchema = new Schema({
     unique: true,
     match: [/.+@.+\..+/, 'Must use a valid email address'],
   },
-  password: { type: String, minlength: 5 },
+  password: { type: String, required: function() {
+      return !this.githubId }, minlength: 5 },
   githubId: { type: String, unique: true, sparse: true },
 });
 
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   if (this.password && (this.isNew || this.isModified('password'))) {
-    this.password = await bcrypt.hash(this.password, 10);
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(this.password, saltRounds);
+    this.password = hashedPassword;
   }
-  next();
 });
 
 userSchema.methods.isCorrectPassword = async function (password) {
