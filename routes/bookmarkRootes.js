@@ -16,7 +16,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET one bookmark (only if it's mine)
+// GET one bookmark 
 router.get('/:id', async (req, res) => {
   try {
     const bookmark = await Bookmark.findById(req.params.id);
