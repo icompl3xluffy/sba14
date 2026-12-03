@@ -5,17 +5,18 @@ import { signToken } from '../utils/auth.js';
 
 const router = Router();
 
-// POST Register
+
 // POST Register
 router.post('/register', async (req, res) => {
   try {
-    console.log('BODY:', req.body);
-    const user = await User.create(req.body);
     
+    const user = await User.create(req.body);
+   
     const token = signToken(user);
     
     res.status(201).json({ token, user });
-  } catch (err) {
+    } 
+  catch (err) {
     
     res.status(400).json({ message: err.message });
   }
